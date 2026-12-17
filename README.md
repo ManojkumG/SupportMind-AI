@@ -13,6 +13,11 @@
 - API credentials stay in `backend/.env`; they are never sent to the browser.
 - This demo has no real account, billing, or order system. The assistant must not invent account facts, approve refunds, or promise changes.
 
+## Project guide
+
+- [Download the SupportMind AI project guide (PDF)](docs/SupportMind-AI-Project-Guide.pdf)
+- [View the editable guide source (HTML)](docs/supportmind-ai-project-guide.html)
+
 ## Requirements
 
 - Python 3.10 or newer.
@@ -60,6 +65,22 @@ npm run dev
 ```
 
 Open <http://localhost:5173>. Vite sends `/api` requests to the backend at `http://127.0.0.1:8000`. The API schema is available at <http://localhost:8000/docs>.
+
+## Deploy frontend and backend with Vercel
+
+The repository does not currently contain Vercel deployment configuration. The simplest generally available layout is two Vercel projects connected to this same GitHub repository:
+
+1. Keep the existing frontend project rooted at the repository root (`.`) with the Vite framework preset.
+2. In Vercel, add a second project from the same GitHub repository, name it for the API, and set **Root Directory** to `backend`. Vercel detects `main.py` as the FastAPI entry point and installs `backend/requirements.txt`. Python 3.12 is pinned in `backend/.python-version`.
+3. In the backend project's **Settings → Environment Variables**, add `GROQ_API_KEY`, `GROQ_MODEL`, `HINDSIGHT_API_KEY`, `HINDSIGHT_BASE_URL`, and `FRONTEND_ORIGINS`. `FRONTEND_ORIGINS` must be the exact HTTPS domain shown under the frontend project's **Settings → Domains**. Add a comma-separated list only if the frontend has multiple production domains. These values belong only in Vercel's backend environment settings; do not commit them.
+4. Deploy the backend project and copy its deployment origin (for example, `https://your-api-project.vercel.app`). In the existing frontend project's **Settings → Environment Variables**, set `VITE_API_BASE_URL` to that origin, with no trailing slash. Redeploy the frontend so Vite bakes the new public API origin into the frontend build.
+5. Verify the backend's `/api/status`, `/api/customers`, and `/docs` URLs. Then send a real support message and confirm Memory Activity reports Hindsight recall, Groq generation, and retention. `/api/status` only checks that key values exist.
+
+For local development, leave `VITE_API_BASE_URL` unset; the existing Vite proxy continues to call `http://127.0.0.1:8000`. The API helper adds the production origin only when that variable is set.
+
+Vercel Services can put a Vite frontend and FastAPI backend in one project, but that feature currently requires access to Vercel's private beta. The separate-project setup above uses standard Vercel Git integration and still deploys both projects from the same repository. A frontend and backend may be connected to the same GitHub account; Vercel needs repository access, not matching email addresses.
+
+**Access control before public deployment:** this hackathon backend currently has no sign-in or authorization. CORS restricts which browser origins can read API responses; it does not stop direct requests to the API. Do not expose the API publicly with real customer data or production credentials until backend authentication and authorization are added (or the deployment is otherwise access-protected in a way the frontend can use).
 
 ## Returning-customer judging flow
 

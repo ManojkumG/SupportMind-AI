@@ -21,6 +21,12 @@ for _name, _value in dotenv_values(ENV_FILE).items():
         os.environ[_name] = _value
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("supportmind")
+LOCAL_FRONTEND_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+PRODUCTION_FRONTEND_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 CUSTOMERS = [
     {"id": "cus_maya", "name": "Maya Chen", "email": "maya.chen@example.com", "plan": "Pro", "initials": "MC", "color": "#dcecff"},
@@ -37,7 +43,12 @@ PRODUCT_KNOWLEDGE = (
 )
 
 app = FastAPI(title="SupportMind AI API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=LOCAL_FRONTEND_ORIGINS + PRODUCTION_FRONTEND_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 _hindsight = None
 _groq = None

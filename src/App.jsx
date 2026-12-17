@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
 function readableError(value) {
   if (typeof value === 'string') return value;
   if (Array.isArray(value)) return value.map(item => readableError(item)).filter(Boolean).join('; ');
@@ -11,7 +13,7 @@ function readableError(value) {
 }
 
 async function api(url, options) {
-  const response = await fetch(url, {
+  const response = await fetch(`${API_BASE_URL}${url}`, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...(options?.headers || {}) },
   });
