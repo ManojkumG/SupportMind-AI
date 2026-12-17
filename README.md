@@ -84,12 +84,12 @@ Vercel Services can put a Vite frontend and FastAPI backend in one project, but 
 
 ## Deploy the backend on Render
 
-For a Render Web Service using the repository root as its Root Directory, set:
+For a Render Web Service with **Root Directory** set to `backend` (which matches the current Render traceback), set:
 
-- **Build Command:** `pip install -r backend/requirements.txt`
-- **Start Command:** `python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`
 
-The backend requirements include Uvicorn, which Render needs to run this start command. Add the same server-side environment variables listed in the Vercel backend steps above, including `FRONTEND_ORIGINS`. If you instead set Render's Root Directory to `backend`, use `pip install -r requirements.txt` and `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`.
+The backend requirements include Uvicorn, which Render needs to run this start command. Add the same server-side environment variables listed in the Vercel backend steps above, including `FRONTEND_ORIGINS`. If you use the repository root as Render's Root Directory instead, use `pip install -r backend/requirements.txt` and `python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
 
 ## Returning-customer judging flow
 
