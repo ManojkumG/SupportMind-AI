@@ -82,6 +82,15 @@ Vercel Services can put a Vite frontend and FastAPI backend in one project, but 
 
 **Access control before public deployment:** this hackathon backend currently has no sign-in or authorization. CORS restricts which browser origins can read API responses; it does not stop direct requests to the API. Do not expose the API publicly with real customer data or production credentials until backend authentication and authorization are added (or the deployment is otherwise access-protected in a way the frontend can use).
 
+## Deploy the backend on Render
+
+For a Render Web Service using the repository root as its Root Directory, set:
+
+- **Build Command:** `pip install -r backend/requirements.txt`
+- **Start Command:** `python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+
+The backend requirements include Uvicorn, which Render needs to run this start command. Add the same server-side environment variables listed in the Vercel backend steps above, including `FRONTEND_ORIGINS`. If you instead set Render's Root Directory to `backend`, use `pip install -r requirements.txt` and `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`.
+
 ## Returning-customer judging flow
 
 1. Choose **Maya Chen** and click **Report an email issue**. Wait for the reply. The collapsed Memory Activity row shows the real stage results, recalled-memory count, and Maya's bank ID.
