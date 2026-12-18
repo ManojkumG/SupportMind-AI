@@ -2,6 +2,8 @@
 
 **Customer support that remembers.** A React demo workspace backed by FastAPI, Hindsight persistent memory, and Groq responses. Built for Hack with Hyderabad 4.0.
 
+**Live website:** <https://support-mind-ai-znd3.vercel.app/>
+
 ## Demo features
 
 - Maya Chen, James Okafor, and Priya Sharma are synthetic demo profiles.
