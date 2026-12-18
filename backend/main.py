@@ -32,6 +32,7 @@ CUSTOMERS = [
     {"id": "cus_maya", "name": "Maya Chen", "email": "maya.chen@example.com", "plan": "Pro", "initials": "MC", "color": "#dcecff"},
     {"id": "cus_james", "name": "James Okafor", "email": "james.okafor@example.com", "plan": "Business", "initials": "JO", "color": "#e6e0ff"},
     {"id": "cus_priya", "name": "Priya Sharma", "email": "priya.sharma@example.com", "plan": "Starter", "initials": "PS", "color": "#dff4e9"},
+    {"id": "cus_arjun", "name": "Arjun Mehta", "email": "arjun.mehta@example.com", "plan": "Pro", "initials": "AM", "color": "#ffe8d6"},
 ]
 CUSTOMER_BY_ID = {c["id"]: c for c in CUSTOMERS}
 PRODUCT_BANK = "supportmind_product_knowledge"

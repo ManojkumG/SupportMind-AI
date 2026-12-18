@@ -6,7 +6,7 @@
 
 ## Demo features
 
-- Maya Chen, James Okafor, and Priya Sharma are synthetic demo profiles.
+- Maya Chen, James Okafor, Priya Sharma, and Arjun Mehta are synthetic demo profiles. James and Priya are pre-loaded with realistic past tickets (`.\.venv\Scripts\python.exe -m backend.seed`); Arjun starts with an empty memory bank to show the agent learning from the first chat.
 - Customer history, conversation recall, and Memory Explorer read live data from each customer's Hindsight bank.
 - Before Groq generates a reply, the dashboard shows the actual Hindsight recall. Memory Activity stays compact by default with recall, generation, and retention status, memory count, and customer bank ID; expand it to inspect customer and shared product memories.
 - After generation, Memory Activity reports the actual outcomes of recall, reply generation, and Hindsight retention. The composer stays pinned below the conversation.
@@ -14,11 +14,6 @@
 - Google OAuth has been removed. This is a local, single-operator hackathon demo without sign-in.
 - API credentials stay in `backend/.env`; they are never sent to the browser.
 - This demo has no real account, billing, or order system. The assistant must not invent account facts, approve refunds, or promise changes.
-
-## Project guide
-
-- [Download the SupportMind AI project guide (PDF)](docs/SupportMind-AI-Project-Guide.pdf)
-- [View the editable guide source (HTML)](docs/supportmind-ai-project-guide.html)
 
 ## Requirements
 
