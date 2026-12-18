@@ -78,6 +78,8 @@ The repository does not currently contain Vercel deployment configuration. The s
 
 For local development, leave `VITE_API_BASE_URL` unset; the existing Vite proxy continues to call `http://127.0.0.1:8000`. The API helper adds the production origin only when that variable is set.
 
+For the Vite frontend deployed on Vercel, add `VITE_API_BASE_URL` in **Project → Settings → Environment Variables**, set it to the Render backend's HTTPS origin (for example, `https://your-backend.onrender.com`, without a trailing slash), and redeploy. `.env.production.example` shows the variable's local production-build format. This URL is public frontend configuration; keep Groq and Hindsight keys only in the backend environment.
+
 Vercel Services can put a Vite frontend and FastAPI backend in one project, but that feature currently requires access to Vercel's private beta. The separate-project setup above uses standard Vercel Git integration and still deploys both projects from the same repository. A frontend and backend may be connected to the same GitHub account; Vercel needs repository access, not matching email addresses.
 
 **Access control before public deployment:** this hackathon backend currently has no sign-in or authorization. CORS restricts which browser origins can read API responses; it does not stop direct requests to the API. Do not expose the API publicly with real customer data or production credentials until backend authentication and authorization are added (or the deployment is otherwise access-protected in a way the frontend can use).
